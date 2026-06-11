@@ -1,0 +1,143 @@
+.chatContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    height: 80vh;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+.window {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #f9fafb;
+}
+
+.bubble {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.user {
+    align-self: flex-end;
+    background-color: #2563eb;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.bot {
+    align-self: flex-start;
+    background-color: #e5e7eb;
+    color: #1f2937;
+    border-bottom-left-radius: 4px;
+}
+
+.inputArea {
+    display: flex;
+    padding: 16px;
+    border-top: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    gap: 8px;
+}
+
+.input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    border-color: #2563eb;
+}
+
+.button {
+    padding: 0 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button:disabled {
+    background-color: #93c5fd;
+    cursor: not-allowed;
+}
+
+.errorBanner {
+    background-color: #fef2f2;
+    color: #dc2626;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.875rem;
+    border-bottom: 1px solid #fee2e2;
+}
+
+.loadingIndicator {
+    align-self: flex-start;
+    color: #9ca3af;
+    font-style: italic;
+    font-size: 0.85rem;
+    padding-left: 8px;
+}
+
+.typingLoader {
+    display: inline-flex;
+    /* Permet à la bulle de ne prendre que la largeur des points */
+    align-self: flex-start;
+    /* Aligné à gauche comme le bot */
+    gap: 4px;
+    padding: 12px 20px !important;
+    min-width: 50px;
+    justify-content: center;
+}
+
+.typingLoader span {
+    animation: blink 1.4s infinite both;
+    font-weight: bold;
+    font-size: 1.4rem;
+    line-height: 0.6;
+    /* Centre verticalement les points dans la bulle */
+    color: #4b5563;
+    /* Couleur de texte subtile pour les points */
+}
+
+.typingLoader span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.typingLoader span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes blink {
+    0% {
+        opacity: .2;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: .2;
+    }
+}

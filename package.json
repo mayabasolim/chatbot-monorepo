@@ -1,0 +1,19 @@
+{
+  "name": "chatbot-monorepo",
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=packages/backend\" \"npm run dev --workspace=packages/frontend\"",
+    "build": "npm run build --workspaces",
+    "start": "concurrently \"npm run start --workspace=packages/backend\" \"npm run start --workspace=packages/frontend\"",
+    "db:clean": "rm -f packages/backend/chatbot.db packages/backend/chatbot.db-journal packages/backend/chatbot.db-wal",
+    "db:reset": "npm run db:clean && touch packages/backend/src/server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "concurrently": "^10.0.3",
+    "typescript": "^6.0.3"
+  }
+}
